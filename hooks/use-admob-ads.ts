@@ -1,11 +1,10 @@
 import { useEffect } from "react";
 import { AdMobBanner, AdMobInterstitial, AdMobRewarded, setTestDeviceIDAsync } from "expo-ads-admob";
 
-// Test Ad Unit IDs (use these during development)
-// Replace with your real Ad Unit IDs from AdMob after getting them
-export const TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111";
-export const TEST_INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712";
-export const TEST_REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917";
+// Real Ad Unit IDs from AdMob
+export const TEST_BANNER_AD_UNIT_ID = "ca-app-pub-9509775042918598/9097504238";
+export const TEST_INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-9509775042918598/4116303582";
+export const TEST_REWARDED_AD_UNIT_ID = "ca-app-pub-9509775042918598/6279769208";
 
 // Initialize AdMob
 export function useAdMobInit() {
