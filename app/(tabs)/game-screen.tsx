@@ -4,6 +4,8 @@ import { useGame } from "@/lib/game-context";
 import { useColors } from "@/hooks/use-colors";
 import { useEffect, useState } from "react";
 import * as Haptics from "expo-haptics";
+import { AdMobBanner } from "expo-ads-admob";
+import { TEST_BANNER_AD_UNIT_ID } from "@/hooks/use-admob-ads";
 
 export default function GameScreen() {
   const { state, selectAnswer, nextQuestion, endGame } = useGame();
@@ -144,6 +146,16 @@ export default function GameScreen() {
           )}
         </View>
       </ScrollView>
+      
+      {/* Banner Ad */}
+      <View className="mt-2">
+        <AdMobBanner
+          bannerSize="smartBannerPortrait"
+          adUnitID={TEST_BANNER_AD_UNIT_ID}
+          servePersonalizedAds={true}
+          onDidFailToReceiveAdWithError={(error) => console.log("Banner ad error:", error)}
+        />
+      </View>
     </ScreenContainer>
   );
 }

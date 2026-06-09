@@ -2,6 +2,7 @@ import { View, Text, Pressable, ScrollView } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useGame } from "@/lib/game-context";
 import * as Haptics from "expo-haptics";
+import { showInterstitialAd } from "@/hooks/use-admob-ads";
 
 export default function GameOverScreen() {
   const { state, startGame, goHome } = useGame();
@@ -9,8 +10,14 @@ export default function GameOverScreen() {
   const isNewHighScore = state.currentScore === state.highScore && state.currentScore > 0;
   const correctAnswers = Math.floor(state.currentScore / 10);
 
-  const handlePlayAgainPress = () => {
+  const handlePlayAgainPress = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    
+    // Show interstitial ad 50% of the time
+    if (Math.random() > 0.5) {
+      await showInterstitialAd();
+    }
+    
     startGame();
   };
 
